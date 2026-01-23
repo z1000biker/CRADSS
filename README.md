@@ -16,7 +16,7 @@ This application serves as a preliminary applicability assessment tool for cyber
 *   Explicitly recognize uncertainty factors before taking compliance actions.
 *   Avoid false certainty and automated legal conclusions.
 
-The system is rule-based, auditable, and fully reproducible.
+The system is rule-based, auditable and fully reproducible.
 
 ## What This Tool Does NOT Do
 
