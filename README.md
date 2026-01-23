@@ -1,3 +1,9 @@
+<!-- Language Switcher -->
+<p align="right">
+  🇬🇷 <a href="README.el.md">Ελληνικά</a> |
+  🇬🇧 <strong>English</strong>
+</p>
+
 # Cybersecurity Regulatory Applicability Decision-Support System (CRADSS) in Greek Language
 
 **Deterministic Decision-Support Tool (Non-AI, Non-Legal)**
