@@ -10,7 +10,7 @@ Purpose:
 - Support legal escalation, not replace it
 """
 
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, render_template
 from flask_cors import CORS
 import requests
 from datetime import datetime
@@ -141,6 +141,22 @@ REGULATION_LOGIC = {
         },
         "reasoning": "Η κατηγοριοποίηση συστημάτων ΤΝ βρίσκεται ακόμη υπό ερμηνεία."
     },
+    "dora": {
+        "direct_match": lambda s: "financial_services" in s,
+        "factors": {
+            "specialized_regime_precedence": True,
+            "ict_risk_framework_verification": True,
+        },
+        "reasoning": "Ο DORA ισχύει ως lex specialis για τις χρηματοπιστωτικές οντότητες."
+    },
+    "cra": {
+        "direct_match": lambda s: "ict_products" in s,
+        "factors": {
+            "ce_marking_verification": True,
+            "support_period_unclear": True,
+        },
+        "reasoning": "Ο CRA θέτει οριζόντιες απαιτήσεις κυβερνοασφάλειας για προϊόντα με ψηφιακά στοιχεία."
+    },
 }
 
 def assess_confidence(reg_id: str, selections: List[str]) -> Tuple[ConfidenceLevel, ConfidenceFactors, str]:
@@ -215,18 +231,27 @@ def check_regulations():
     # and local judgment is for CONFIDENCE, then we need that API.
     
     # Mocking for standalone functionality if API is not accessible/down:
-    if not api_data.get("regulations") and selections:
-        # Minimal mock to ensure the app does something if the external API is down
-        mock_regs = []
-        if "personal_data" in selections:
-            mock_regs.append({"id": "gdpr", "name": "GDPR", "desc": "General Data Protection Regulation"})
-        if "service_provider" in selections or "infrastructure_operator" in selections:
-             mock_regs.append({"id": "nis2", "name": "NIS2", "desc": "Network and Information Systems Directive 2"})
-        if "ai_systems" in selections:
-             mock_regs.append({"id": "ai_act", "name": "EU AI Act", "desc": "Artificial Intelligence Act"})
-        
-        if mock_regs:
-            api_data["regulations"] = mock_regs
+    # Merge local logic with API logic to ensure critical regulations (DORA, CRA) appear
+    # even if the external API misses them or is incomplete.
+    current_ids = {r["id"] for r in api_data.get("regulations", [])}
+    
+    local_regs = []
+    if "financial_services" in selections and "dora" not in current_ids:
+         local_regs.append({"id": "dora", "name": "DORA", "desc": "Digital Operational Resilience Act"})
+    if "ict_products" in selections and "cra" not in current_ids:
+         local_regs.append({"id": "cra", "name": "CRA", "desc": "Cyber Resilience Act"})
+    # Ensure checking existing ones too if needed (e.g. NIS2 if missing)
+    if ("service_provider" in selections or "infrastructure_operator" in selections) and "nis2" not in current_ids:
+         local_regs.append({"id": "nis2", "name": "NIS2", "desc": "Network and Information Systems Directive 2"})
+    if "ai_systems" in selections and "ai_act" not in current_ids:
+         local_regs.append({"id": "ai_act", "name": "EU AI Act", "desc": "Artificial Intelligence Act"})
+    if "personal_data" in selections and "gdpr" not in current_ids:
+         local_regs.append({"id": "gdpr", "name": "GDPR", "desc": "General Data Protection Regulation"})
+
+    if local_regs:
+        if "regulations" not in api_data:
+            api_data["regulations"] = []
+        api_data["regulations"].extend(local_regs)
 
     for reg in api_data.get("regulations", []):
         confidence, factors, reasoning = assess_confidence(reg["id"], selections)

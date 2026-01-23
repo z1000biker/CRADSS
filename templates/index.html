@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="el">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -61,7 +62,7 @@
 
         .header-warning {
             margin-top: 20px;
-            background: rgba(255,255,255,0.15);
+            background: rgba(255, 255, 255, 0.15);
             border-left: 5px solid var(--warning);
             padding: 15px;
             border-radius: 5px;
@@ -89,7 +90,7 @@
         .sidebar {
             background: var(--bg-card);
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             position: sticky;
             top: 20px;
         }
@@ -187,7 +188,7 @@
         .results {
             background: var(--bg-card);
             border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             padding: 30px;
         }
 
@@ -228,256 +229,280 @@
 
 <body>
 
-<header>
-    <h1>🔒 Έλεγχος Εφαρμοστικότητας Κανονισμών Κυβερνοασφάλειας</h1>
-    <p>
-        Εντοπισμός κανονισμών της ΕΕ και των ΗΠΑ που <strong>ενδέχεται</strong> να απαιτούν νομική ανάλυση,
-        βάσει χαρακτηριστικών του οργανισμού σας.
-    </p>
+    <header>
+        <h1>🔒 Έλεγχος Εφαρμοστικότητας Κανονισμών Κυβερνοασφάλειας</h1>
+        <p>
+            Εντοπισμός κανονισμών της ΕΕ και των ΗΠΑ που <strong>ενδέχεται</strong> να απαιτούν νομική ανάλυση,
+            βάσει χαρακτηριστικών του οργανισμού σας.
+        </p>
 
-    <div class="header-warning">
-        ⚠️ <strong>Σημαντικό:</strong> Αυτό είναι εργαλείο υποστήριξης αποφάσεων.
-        Δεν αποτελεί νομική συμβουλή και δεν καθορίζει συμμόρφωση.
-    </div>
-</header>
+        <div class="header-warning">
+            ⚠️ <strong>Σημαντικό:</strong> Αυτό είναι εργαλείο υποστήριξης αποφάσεων.
+            Δεν αποτελεί νομική συμβουλή και δεν καθορίζει συμμόρφωση.
+        </div>
+    </header>
 
-<div class="container">
-    <div class="main-layout">
+    <div class="container">
+        <div class="main-layout">
 
-        <!-- =======================
+            <!-- =======================
              SIDEBAR FORM
         ======================== -->
-        <div class="sidebar">
-            <form id="criteria-form">
+            <div class="sidebar">
+                <form id="criteria-form">
 
-                <div class="criteria-section">
-                    <fieldset>
-                        <legend>📍 Τοποθεσία Βάσης</legend>
-                        <div class="radio-group">
-                            <div class="option-item">
-                                <input type="radio" name="location_base" value="eu_based">
-                                <label>Εδρεύει στην ΕΕ</label>
+                    <div class="criteria-section">
+                        <fieldset>
+                            <legend>📍 Τοποθεσία Βάσης</legend>
+                            <div class="radio-group">
+                                <div class="option-item">
+                                    <input type="radio" name="location_base" value="eu_based">
+                                    <label>Εδρεύει στην ΕΕ</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" name="location_base" value="us_based">
+                                    <label>Εδρεύει στις ΗΠΑ</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" name="location_base" value="uk_based">
+                                    <label>Εδρεύει στο ΗΒ</label>
+                                </div>
                             </div>
-                            <div class="option-item">
-                                <input type="radio" name="location_base" value="us_based">
-                                <label>Εδρεύει στις ΗΠΑ</label>
-                            </div>
-                            <div class="option-item">
-                                <input type="radio" name="location_base" value="uk_based">
-                                <label>Εδρεύει στο ΗΒ</label>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
+                        </fieldset>
+                    </div>
 
-                <div class="criteria-section">
-                    <fieldset>
-                        <legend>👥 Πελάτες</legend>
-                        <div class="checkbox-group">
-                            <div class="option-item">
-                                <input type="checkbox" value="eu_customers">
-                                <label>Εξυπηρετεί πελάτες ΕΕ</label>
+                    <div class="criteria-section">
+                        <fieldset>
+                            <legend>👥 Πελάτες</legend>
+                            <div class="checkbox-group">
+                                <div class="option-item">
+                                    <input type="checkbox" value="eu_customers">
+                                    <label>Εξυπηρετεί πελάτες ΕΕ</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" value="us_customers">
+                                    <label>Εξυπηρετεί πελάτες ΗΠΑ</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" value="uk_customers">
+                                    <label>Εξυπηρετεί πελάτες ΗΒ</label>
+                                </div>
                             </div>
-                            <div class="option-item">
-                                <input type="checkbox" value="us_customers">
-                                <label>Εξυπηρετεί πελάτες ΗΠΑ</label>
-                            </div>
-                            <div class="option-item">
-                                <input type="checkbox" value="uk_customers">
-                                <label>Εξυπηρετεί πελάτες ΗΒ</label>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
+                        </fieldset>
+                    </div>
 
-                <div class="criteria-section">
-                    <fieldset>
-                        <legend>🏢 Τύπος Οργανισμού</legend>
-                        <div class="radio-group">
-                            <div class="option-item">
-                                <input type="radio" name="org_type" value="manufacturer">
-                                <label>Κατασκευαστής / Παραγωγός</label>
+                    <div class="criteria-section">
+                        <fieldset>
+                            <legend>🏢 Τύπος Οργανισμού</legend>
+                            <div class="radio-group">
+                                <div class="option-item">
+                                    <input type="radio" name="org_type" value="manufacturer">
+                                    <label>Κατασκευαστής / Παραγωγός</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" name="org_type" value="service_provider">
+                                    <label>Πάροχος Υπηρεσιών</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" name="org_type" value="infrastructure_operator">
+                                    <label>Χειριστής Υποδομών</label>
+                                </div>
                             </div>
-                            <div class="option-item">
-                                <input type="radio" name="org_type" value="service_provider">
-                                <label>Πάροχος Υπηρεσιών</label>
-                            </div>
-                            <div class="option-item">
-                                <input type="radio" name="org_type" value="infrastructure_operator">
-                                <label>Χειριστής Υποδομών</label>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
+                        </fieldset>
+                    </div>
 
-                <div class="criteria-section">
-                    <fieldset>
-                        <legend>⚡ Δραστηριότητες</legend>
-                        <div class="checkbox-group">
-                            <div class="option-item">
-                                <input type="checkbox" value="personal_data">
-                                <label>
-                                    Επεξεργασία προσωπικών δεδομένων
-                                    <div class="hint">GDPR σχετικό</div>
-                                </label>
+                    <div class="criteria-section">
+                        <fieldset>
+                            <legend>🏭 Κλάδος / Τομέας</legend>
+                            <div class="checkbox-group">
+                                <div class="option-item">
+                                    <input type="checkbox" value="financial_services">
+                                    <label>Χρηματοπιστωτικές Υπηρεσίες</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" value="public_admin">
+                                    <label>Δημόσια Διοίκηση</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" value="healthcare">
+                                    <label>Υγεία</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" value="defense">
+                                    <label>Άμυνα / Στρατιωτικό</label>
+                                </div>
                             </div>
-                            <div class="option-item">
-                                <input type="checkbox" value="ai_systems">
-                                <label>
-                                    Ανάπτυξη / χρήση συστημάτων ΤΝ
-                                    <div class="hint">AI Act σχετικό</div>
-                                </label>
-                            </div>
-                            <div class="option-item">
-                                <input type="checkbox" value="ict_products">
-                                <label>
-                                    Ανάπτυξη / πώληση προϊόντων ΤΠΕ
-                                    <div class="hint">CRA σχετικό</div>
-                                </label>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
+                        </fieldset>
+                    </div>
 
-                <div class="criteria-section">
-                    <fieldset>
-                        <legend>📊 Μέγεθος Οργανισμού</legend>
-                        <div class="radio-group">
-                            <div class="option-item">
-                                <input type="radio" name="org_size" value="size_micro">
-                                <label>Μικρό (&lt;10)</label>
+                    <div class="criteria-section">
+                        <fieldset>
+                            <legend>⚡ Δραστηριότητες</legend>
+                            <div class="checkbox-group">
+                                <div class="option-item">
+                                    <input type="checkbox" value="personal_data">
+                                    <label>
+                                        Επεξεργασία προσωπικών δεδομένων
+                                        <div class="hint">GDPR σχετικό</div>
+                                    </label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" value="ai_systems">
+                                    <label>
+                                        Ανάπτυξη / χρήση συστημάτων ΤΝ
+                                        <div class="hint">AI Act σχετικό</div>
+                                    </label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="checkbox" value="ict_products">
+                                    <label>
+                                        Ανάπτυξη / πώληση προϊόντων ΤΠΕ
+                                        <div class="hint">CRA σχετικό</div>
+                                    </label>
+                                </div>
                             </div>
-                            <div class="option-item">
-                                <input type="radio" name="org_size" value="size_small">
-                                <label>Μικρομεσαίο (&lt;50)</label>
-                            </div>
-                            <div class="option-item">
-                                <input type="radio" name="org_size" value="size_medium">
-                                <label>Μεσαίο (&lt;250)</label>
-                            </div>
-                            <div class="option-item">
-                                <input type="radio" name="org_size" value="size_large">
-                                <label>Μεγάλο (250+)</label>
-                            </div>
-                        </div>
-                    </fieldset>
-                </div>
+                        </fieldset>
+                    </div>
 
-                <div class="controls">
-                    <button type="button" class="btn-primary" onclick="runAssessment()">
-                        🔍 Έλεγχος
-                    </button>
-                    <button type="button" class="btn-secondary" onclick="resetForm()">
-                        ↻ Επαναφορά
-                    </button>
-                </div>
+                    <div class="criteria-section">
+                        <fieldset>
+                            <legend>📊 Μέγεθος Οργανισμού</legend>
+                            <div class="radio-group">
+                                <div class="option-item">
+                                    <input type="radio" name="org_size" value="size_micro">
+                                    <label>Μικρό (&lt;10)</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" name="org_size" value="size_small">
+                                    <label>Μικρομεσαίο (&lt;50)</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" name="org_size" value="size_medium">
+                                    <label>Μεσαίο (&lt;250)</label>
+                                </div>
+                                <div class="option-item">
+                                    <input type="radio" name="org_size" value="size_large">
+                                    <label>Μεγάλο (250+)</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
 
-            </form>
-        </div>
+                    <div class="controls">
+                        <button type="button" class="btn-primary" onclick="runAssessment()">
+                            🔍 Έλεγχος
+                        </button>
+                        <button type="button" class="btn-secondary" onclick="resetForm()">
+                            ↻ Επαναφορά
+                        </button>
+                    </div>
 
-        <!-- =======================
+                </form>
+            </div>
+
+            <!-- =======================
              RESULTS
         ======================== -->
-        <div class="results" id="results-area">
-            <div class="empty">
-                📋 Επιλέξτε κριτήρια και πατήστε «Έλεγχος»
+            <div class="results" id="results-area">
+                <div class="empty">
+                    📋 Επιλέξτε κριτήρια και πατήστε «Έλεγχος»
+                </div>
             </div>
+
         </div>
-
     </div>
-</div>
-<script>
-/* =========================================================
-   CONFIG
-========================================================= */
-const API_ENDPOINT = "/api/regulations";
+    <script>
+        /* =========================================================
+           CONFIG
+        ========================================================= */
+        const API_ENDPOINT = "/api/regulations";
 
-/* =========================================================
-   HELPERS
-========================================================= */
-function escapeHtml(text) {
-    const map = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#x27;"
-    };
-    return String(text || "").replace(/[&<>"']/g, m => map[m]);
-}
+        /* =========================================================
+           HELPERS
+        ========================================================= */
+        function escapeHtml(text) {
+            const map = {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#x27;"
+            };
+            return String(text || "").replace(/[&<>"']/g, m => map[m]);
+        }
 
-function getSelections() {
-    const selections = [];
+        function getSelections() {
+            const selections = [];
 
-    // Radios
-    ["location_base", "org_type", "org_size"].forEach(group => {
-        const selected = document.querySelector(`input[name="${group}"]:checked`);
-        if (selected) selections.push(selected.value);
-    });
+            // Radios
+            ["location_base", "org_type", "org_size"].forEach(group => {
+                const selected = document.querySelector(`input[name="${group}"]:checked`);
+                if (selected) selections.push(selected.value);
+            });
 
-    // Checkboxes
-    document.querySelectorAll("input[type='checkbox']:checked").forEach(cb => {
-        selections.push(cb.value);
-    });
+            // Checkboxes
+            document.querySelectorAll("input[type='checkbox']:checked").forEach(cb => {
+                selections.push(cb.value);
+            });
 
-    return selections;
-}
+            return selections;
+        }
 
-/* =========================================================
-   MAIN ACTION
-========================================================= */
-async function runAssessment() {
-    const selections = getSelections();
-    const results = document.getElementById("results-area");
+        /* =========================================================
+           MAIN ACTION
+        ========================================================= */
+        async function runAssessment() {
+            const selections = getSelections();
+            const results = document.getElementById("results-area");
 
-    if (selections.length === 0) {
-        results.innerHTML = `
+            if (selections.length === 0) {
+                results.innerHTML = `
             <div class="decision-boundary">
                 <strong>⚠️ Δεν επιλέχθηκαν κριτήρια</strong>
                 Παρακαλώ επιλέξτε τουλάχιστον ένα χαρακτηριστικό οργανισμού.
             </div>
         `;
-        return;
-    }
+                return;
+            }
 
-    results.innerHTML = `
+            results.innerHTML = `
         <div class="empty">
             ⏳ Εκτελείται αξιολόγηση...
         </div>
     `;
 
-    try {
-        const response = await fetch(API_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ selections })
-        });
+            try {
+                const response = await fetch(API_ENDPOINT, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ selections })
+                });
 
-        const data = await response.json();
+                const data = await response.json();
 
-        if (!response.ok) {
-            throw new Error(data.error || "Σφάλμα αξιολόγησης");
-        }
+                if (!response.ok) {
+                    throw new Error(data.error || "Σφάλμα αξιολόγησης");
+                }
 
-        renderResults(data);
+                renderResults(data);
 
-    } catch (err) {
-        results.innerHTML = `
+            } catch (err) {
+                results.innerHTML = `
             <div class="decision-boundary">
                 <strong>❌ Σφάλμα Συστήματος</strong>
                 ${escapeHtml(err.message)}
             </div>
         `;
-    }
-}
+            }
+        }
 
-/* =========================================================
-   RENDERING
-========================================================= */
-function renderResults(data) {
-    const results = document.getElementById("results-area");
+        /* =========================================================
+           RENDERING
+        ========================================================= */
+        function renderResults(data) {
+            const results = document.getElementById("results-area");
 
-    let html = `
+            let html = `
         <div class="decision-boundary">
             <strong>🔴 Όριο Απόφασης</strong>
             Το σύστημα <strong>ΔΕΝ</strong> καθορίζει συμμόρφωση.
@@ -485,50 +510,50 @@ function renderResults(data) {
         </div>
     `;
 
-    if (!data.regulations || data.regulations.length === 0) {
-        html += `
+            if (!data.regulations || data.regulations.length === 0) {
+                html += `
             <div class="empty">
                 ℹ️ Δεν εντοπίστηκαν κανονισμοί με βάση τα επιλεγμένα κριτήρια.
                 Αυτό <strong>δεν</strong> σημαίνει μη εφαρμογή.
             </div>
         `;
-        results.innerHTML = html;
-        return;
-    }
+                results.innerHTML = html;
+                return;
+            }
 
-    html += `<h2>📊 Κανονισμοί προς νομική αξιολόγηση</h2><hr><br>`;
+            html += `<h2>📊 Κανονισμοί προς νομική αξιολόγηση</h2><hr><br>`;
 
-    data.regulations.forEach(reg => {
-        html += renderRegulation(reg);
-    });
+            data.regulations.forEach(reg => {
+                html += renderRegulation(reg);
+            });
 
-    results.innerHTML = html;
-}
+            results.innerHTML = html;
+        }
 
-function renderRegulation(reg) {
-    const confidenceLabels = {
-        DEFINITELY: "Σχεδόν σίγουρα",
-        LIKELY: "Πιθανόν",
-        POSSIBLY: "Δυνατόν",
-        UNKNOWN: "Αβέβαιο"
-    };
+        function renderRegulation(reg) {
+            const confidenceLabels = {
+                DEFINITELY: "Σχεδόν σίγουρα",
+                LIKELY: "Πιθανόν",
+                POSSIBLY: "Δυνατόν",
+                UNKNOWN: "Αβέβαιο"
+            };
 
-    let factorsHtml = "";
-    if (reg.confidence_factors) {
-        factorsHtml += `<div class="confidence-factors"><strong>📋 Παράγοντες Αβεβαιότητας:</strong>`;
-        Object.entries(reg.confidence_factors).forEach(([key, value]) => {
-            if (value === null) return;
-            factorsHtml += `
+            let factorsHtml = "";
+            if (reg.confidence_factors) {
+                factorsHtml += `<div class="confidence-factors"><strong>📋 Παράγοντες Αβεβαιότητας:</strong>`;
+                Object.entries(reg.confidence_factors).forEach(([key, value]) => {
+                    if (value === null) return;
+                    factorsHtml += `
                 <div>
                     ${value ? "⚠️" : "✓"}
                     ${escapeHtml(key.replace(/_/g, " "))}
                 </div>
             `;
-        });
-        factorsHtml += `</div>`;
-    }
+                });
+                factorsHtml += `</div>`;
+            }
 
-    return `
+            return `
         <div class="regulation-item">
             <h3>${escapeHtml(reg.name)}</h3>
 
@@ -553,20 +578,21 @@ function renderRegulation(reg) {
         </div>
         <br>
     `;
-}
+        }
 
-/* =========================================================
-   RESET
-========================================================= */
-function resetForm() {
-    document.getElementById("criteria-form").reset();
-    document.getElementById("results-area").innerHTML = `
+        /* =========================================================
+           RESET
+        ========================================================= */
+        function resetForm() {
+            document.getElementById("criteria-form").reset();
+            document.getElementById("results-area").innerHTML = `
         <div class="empty">
             📋 Επιλέξτε κριτήρια και πατήστε «Έλεγχος»
         </div>
     `;
-}
-</script>
+        }
+    </script>
 
 </body>
+
 </html>
