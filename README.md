@@ -1,45 +1,62 @@
 # Cybersecurity Regulatory Applicability Decision-Support System (CRADSS)
 
-## What This Is
-A deterministic tool that identifies **which cybersecurity regulations require legal review** based on organizational characteristics.
+**Deterministic Decision-Support Tool (Non-AI, Non-Legal)**
 
-## What This Is NOT
-- Not legal advice
-- Not compliance certification
-- Not AI-driven
-- Not automated decision-making
+## Purpose
 
-## Design Principles
-- Default to uncertainty
-- Confidence must be earned
-- Every conclusion must be explainable
-- No probabilistic reasoning
-- No hallucinations
+This application serves as a preliminary applicability assessment tool for cybersecurity regulations (EU/US), designed to help organizations:
+*   Identify which regulations (e.g., **GDPR, NIS2, DORA, CRA, AI Act**) may require legal review.
+*   Understand *why* a regulation appears relevant.
+*   Explicitly recognize uncertainty factors before taking compliance actions.
+*   Avoid false certainty and automated legal conclusions.
 
-## Output
-Each regulation includes:
-- Confidence level
-- Explicit uncertainty factors
-- Human-readable reasoning
-- Required next verification steps
+The system is rule-based, auditable, and fully reproducible.
+
+## What This Tool Does NOT Do
+
+*   ❌ Provide legal advice
+*   ❌ Determine compliance
+*   ❌ Replace legal or regulatory counsel
+*   ❌ Declare binding applicability
+*   ❌ Infer obligations from news or articles
+
+## Architecture & Principles
+
+The system is strictly separated into three independent layers:
+
+### 1️⃣ Applicability Engine (Deterministic)
+Based on explicit rules and user selections (Location, Sector, Activities, Size).
+It produces:
+*   Potential regulations.
+*   Confidence levels (**DEFINITELY**, **LIKELY**, **POSSIBLY**, **UNKNOWN**).
+*   Uncertainty factors.
+
+### 2️⃣ Uncertainty & Confidence Model
+Every regulation comes with explicit uncertainty flags (e.g., "National transposition required", "Role unclear"). This prevents over-reliance on the tool.
+
+### 3️⃣ Regulatory Updates (Informational)
+Updates on regulatory developments are kept separate from the logic engine. They do not influence the deterministic results.
+
+## Covered Regulations (Examples)
+
+*   **GDPR**: General Data Protection Regulation
+*   **NIS2**: Network and Information Security Directive
+*   **DORA**: Digital Operational Resilience Act (Financial Sector)
+*   **CRA**: Cyber Resilience Act (Products with Digital Elements)
+*   **AI Act**: Artificial Intelligence Act
 
 ## Intended Users
-- Compliance officers
-- Legal counsel
-- Risk managers
-- Regulators (assessment review)
 
-## Legal Position
-This system supports **due diligence**, not legal determination.
+*   Compliance Officers
+*   Legal Counsel
+*   Risk Managers
+*   Regulators
 
-## Frontend
-The frontend (`index.html`) is designed with:
-- No conversational UI (NO CHAT)
-- Structured explanations only
-- Confidence factors always visible
-- Decision boundary first
+## Legal Disclaimer
 
-### UI Principles
-- “Why this appears” (deterministic text)
-- “What you must verify”
-- “What we did NOT ask you”
+⚠️ **This tool provides informational decision support only.**
+It does not constitute legal advice. Users must consult with qualified legal and regulatory professionals.
+
+## License
+
+MIT License — see LICENSE file.
