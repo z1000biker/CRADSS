@@ -1,4 +1,4 @@
-# Cybersecurity Regulatory Applicability Decision-Support System (CRADSS)
+# Cybersecurity Regulatory Applicability Decision-Support System (CRADSS) in Greek Language
 
 **Deterministic Decision-Support Tool (Non-AI, Non-Legal)**
 
